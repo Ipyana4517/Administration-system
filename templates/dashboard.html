@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Administration System{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h1 class="welcome-message">Welcome, {{ session.username }}! 👋</h1>
+        <p style="color: #666; margin-top: 5px;">
+            Role: <strong>{{ 'Administrator' if session.role == 'admin' else 'Regular User' }}</strong>
+        </p>
+        
+        <div class="user-info">
+            <div class="info-card">
+                <div class="info-card-label">Username</div>
+                <div class="info-card-value">{{ user.username }}</div>
+            </div>
+            <div class="info-card">
+                <div class="info-card-label">Email</div>
+                <div class="info-card-value">{{ user.email }}</div>
+            </div>
+            <div class="info-card">
+                <div class="info-card-label">Member Since</div>
+                <div class="info-card-value">{{ user.created_at.strftime('%B %d, %Y') if user.created_at else 'N/A' }}</div>
+            </div>
+            <div class="info-card">
+                <div class="info-card-label">Account Status</div>
+                <div class="info-card-value">
+                    <span style="color: #51cf66;">✓ Verified</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel (only visible to admins) -->
+    {% if session.role == 'admin' %}
+    <div style="background: white; padding: 30px; border-radius: 8px; margin-top: 30px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);">
+        <h2 style="margin-bottom: 20px; color: #000;">Administration Panel</h2>
+        <p style="color: #666; margin-bottom: 20px;">Welcome to the administrator panel. You have access to advanced features.</p>
+        <div class="dashboard-actions">
+            <div class="action-btn action-btn-primary" style="display: block; width: 100%;">
+                📊 View User Statistics
+            </div>
+            <div class="action-btn action-btn-primary" style="display: block; width: 100%;">
+                👥 Manage Users
+            </div>
+            <div class="action-btn action-btn-primary" style="display: block; width: 100%;">
+                🔐 Security Settings
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- User Actions -->
+    <div style="background: white; padding: 30px; border-radius: 8px; margin-top: 30px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);">
+        <h2 style="margin-bottom: 20px; color: #000;">Account Actions</h2>
+        <div class="dashboard-actions">
+            <a href="{{ url_for('logout') }}" class="action-btn action-btn-danger">🚪 Logout</a>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div style="background: white; padding: 30px; border-radius: 8px; margin-top: 30px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);">
+        <h2 style="margin-bottom: 20px; color: #000;">Account Information</h2>
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 12px 0; font-weight: 600;">Account Status</td>
+                <td style="padding: 12px 0; text-align: right; color: #51cf66;">Active ✓</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 12px 0; font-weight: 600;">Email Verified</td>
+                <td style="padding: 12px 0; text-align: right; color: #51cf66;">Yes ✓</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 12px 0; font-weight: 600;">Member Since</td>
+                <td style="padding: 12px 0; text-align: right;">{{ user.created_at.strftime('%B %d, %Y') if user.created_at else 'N/A' }}</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 12px 0; font-weight: 600;">Last Updated</td>
+                <td style="padding: 12px 0; text-align: right;">{{ user.updated_at.strftime('%B %d, %Y %I:%M %p') if user.updated_at else 'N/A' }}</td>
+            </tr>
+            <tr>
+                <td style="padding: 12px 0; font-weight: 600;">Role</td>
+                <td style="padding: 12px 0; text-align: right;">
+                    <span style="background: #f0f0f0; padding: 5px 10px; border-radius: 3px;">
+                        {{ user.role.upper() }}
+                    </span>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+{% endblock %}

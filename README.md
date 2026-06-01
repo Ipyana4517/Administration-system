@@ -58,4 +58,4 @@ Administration-system/
 - Admin users have access to administration panel
 
 ---
-**© No Room for Racism 2026**
+**© No Room For Racism 2026**
